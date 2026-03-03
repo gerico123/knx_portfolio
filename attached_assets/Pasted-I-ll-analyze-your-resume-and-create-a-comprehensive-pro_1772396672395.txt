@@ -1,0 +1,164 @@
+I'll analyze your resume and create a comprehensive prompt for your portfolio website. Based on your expertise in KNX systems, iRidium, Home Assistant, and smart home integration, here's a detailed technical specification:
+
+---
+
+## **Portfolio Website Prompt: "Hicham Abidat — Smart Systems Architect"**
+
+### **Core Concept**
+A dark-themed, immersive portfolio where the **hero section IS the product** — a fully functional smart home control interface demonstrating your actual engineering capabilities. The interface controls a photorealistic kitchen/living room environment that responds in real-time to user interactions.
+
+---
+
+### **SECTION 1: HERO — INTERACTIVE SMART HOME INTERFACE**
+
+**Visual Design:**
+- Deep charcoal/black background (#0a0a0f to #12121a gradient)
+- Glass-morphism control panels with subtle blue/amber accent glows
+- Elegant sans-serif typography (thin weight, tracking-wide headers)
+
+**The Room Environment:**
+- **Setting:** Modern minimalist kitchen-living area with floor-to-ceiling windows
+- **Perspective:** Slightly angled view showing ceiling, window wall, and kitchen island
+- **Lighting zones:** 
+  1. Main ceiling recessed spots (warm white, dimmable)
+  2. Kitchen island pendant lights (focused task lighting)
+  3. LED strip cove lighting (ambient, color temperature adjustable)
+
+**Functional Interface Elements:**
+
+| Control | Function | Visual Feedback |
+|---------|----------|-----------------|
+| **Ceiling Lights** | ON/OFF + 0-100% dimmer slider | Room brightens/darkens proportionally; ceiling spots glow with intensity |
+| **Island Lights** | ON/OFF + dimmer | Focused pool of light on counter surface adjusts |
+| **Ambient Cove** | ON/OFF + warm/cool toggle | Soft wash of light along ceiling perimeter changes color temp |
+| **Shutters** | UP/STOP/DOWN buttons + position slider | Physical animation: shutters glide up/down, revealing/obscuring window view; outdoor light enters accordingly |
+| **Climate Panel** | Temperature setpoint (16-30°C) + mode (Heat/Cool/Auto) | Subtle visual: slight warm/cool color grade overlay on room; mode indicator glows |
+
+**Technical Behaviors:**
+- Smooth transitions (300-500ms ease-out) for all state changes
+- Light sources should cast realistic illumination — ceiling spots create pools below, island lights create focused work surface brightness, ambient creates soft fill
+- When shutters close, room darkens naturally; when open, natural "moonlight" or "daylight" enters from window side
+- Climate control shows current temp vs. setpoint with subtle ambient color shift (warm tint for heating, cool blue for cooling)
+
+---
+
+### **SECTION 2: PROFESSIONAL PROFILE**
+*Content from your resume:*
+
+> "Senior Smart Systems Engineer with 7+ years delivering residential, commercial, and industrial automation projects. Specialized in KNX architecture and programming, multi-protocol integration, and high-level interfaces. I engineer scalable, maintainable solutions designed for long-term operation."
+
+---
+
+### **SECTION 3: CORE EXPERTISE**
+*Visualized as interactive skill nodes or elegant grid:*
+
+- **KNX Architecture & Programming (ETS)** — *Primary node, expanded by default*
+- **High-Level Integration:** iRidium | Home Assistant | Wirenboard
+- **Multi-Protocol:** Modbus RTU/TCP | DALI | MQTT | TCP/IP
+- **HVAC Systems & Custom Integrations**
+- **Configuration Automation & Project Standardization**
+- **Commissioning & Stabilization of High-Load Objects**
+- **Data Architecture Design (150,000+ tags)**
+
+*Each skill reveals project context on hover/click*
+
+---
+
+### **SECTION 4: PROJECT TIMELINE**
+
+**SmartSpace — Saint Petersburg** *(Current, since Sept 2024)*
+- Full technical ownership of intelligent building projects
+- Programming 1,000+ KNX devices
+- Commercial complex: 4 floors, 16 rooms per floor
+- DALI lighting, HVAC, security, AV subsystem design
+- **Custom ETS automation tool** — reduced configuration time by 60%
+- High-level architecture: 150,000+ tags
+
+**Butler DC — Saint Petersburg** *(Apr-Jul 2024)*
+- Premium smart home solutions
+- Control4-KNX integration
+- Network infrastructure & multimedia systems
+
+**Domus Sapiens LLC — Saint Petersburg** *(Sep 2023-Apr 2024)*
+- Smart home & security system installation/programming
+
+**SONATRACH — Algeria** *(May 2019-May 2023)*
+- Industrial low-voltage systems for oil & gas
+- Security & automation engineering
+
+---
+
+### **SECTION 5: CERTIFICATIONS & EDUCATION**
+
+**Certifications:**
+- ComfortClick Official Training — 2026
+- **KNX Advanced — 2026**
+- **KNX Basic — 2025**
+- CCNA Cisco — 2019
+- CCNP Enterprise *(In Progress)*
+- iRidium Specialist *(In Progress)*
+- Project Management — 2020
+
+**Education:**
+Master's — Security, Prevention & Response
+*Institute of Industrial Safety & Maintenance (IMSI)*
+
+---
+
+### **SECTION 6: TECHNICAL STACK**
+*Visualized as floating tags or terminal-style list:*
+
+`KNX` `ETS` `iRidium` `Home Assistant` `Wirenboard` `Control4` `DALI` `Modbus` `MQTT` `Python` `JavaScript` `Linux` `TCP/IP` `API` `Logic Machine` `AutoCAD` `Figma` `LUTRON` `IEC 62443`
+
+---
+
+### **SECTION 7: CONTACT**
+- Location: Saint Petersburg, Lomonosovskaya
+- Phone: +7 (921) 923-32-98
+- Email: abidathicham15@gmail.com
+- Citizenship: Russia, Algeria | Work authorization: Russia, Algeria
+
+---
+
+### **CRITICAL TECHNICAL REQUIREMENTS**
+
+**For the Hero Interface specifically:**
+
+1. **Lighting System:**
+   - Three independent circuits with realistic light falloff
+   - Dimming must be smooth 0-100% with perceptually uniform steps
+   - Each light source affects room illumination additively
+   - Specular highlights on surfaces when lights are bright
+
+2. **Shutter System:**
+   - Two states: fully open / fully closed (with smooth animation)
+   - Animated movement: vertical slide over 1.5 seconds
+   - When open: window reveals exterior (night cityscape or subtle gradient)
+   - When closed: louvers block view, ambient light reduces
+   - Position indicator shows % open
+
+3. **Climate System:**
+   - Temperature display: current vs. setpoint
+   - Mode buttons: Heat (amber glow) / Cool (blue glow) / Auto
+   - No complex animation, but subtle color grading on room view indicates active mode
+
+4. **Performance:**
+   - 60fps animations
+   - No external dependencies that could break
+   - Works on desktop and tablet (touch-friendly)
+
+---
+
+### **DESIGN CONSTRAINTS**
+
+- **Color palette:** Deep blacks, charcoal grays, subtle amber/blue functional accents
+- **No decorative elements** that don't serve the "smart home" narrative
+- **Typography:** Clean, technical, elegant — space grotesk or similar
+- **The room itself** is the only "visual" — no abstract shapes or decorations
+- **Every interactive element must function** — no placeholders
+
+---
+
+This portfolio proves your expertise by **demonstrating** it rather than describing it. The functional interface is your work sample.
+
+Want me to refine any section or add specific KNX/technical details?
