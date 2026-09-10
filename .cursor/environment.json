@@ -1,0 +1,17 @@
+{
+  "name": "KNX Portfolio",
+  "install": "npm ci",
+  "terminals": [
+    {
+      "name": "dev",
+      "command": "npm run dev",
+      "description": "Express + Vite dev server for the KNX portfolio app on port 5000 (serves both the API and the client with HMR)."
+    }
+  ],
+  "ports": [
+    {
+      "name": "web",
+      "port": 5000
+    }
+  ]
+}
