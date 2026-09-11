@@ -1,0 +1,115 @@
+{
+  "name": "Telegram ledger",
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "instanceId": "replace-after-import"
+  },
+  "nodes": [
+    {
+      "parameters": {
+        "updates": ["message"],
+        "additionalFields": {}
+      },
+      "id": "telegram-trigger",
+      "name": "Telegram Trigger",
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.1,
+      "position": [0, 0],
+      "webhookId": "replace-on-import"
+    },
+    {
+      "parameters": {
+        "jsCode": "const ALLOWED_USER_ID = 0; // set your Telegram user id\nconst msg = $input.first().json.message;\nif (!msg) return [];\nif (ALLOWED_USER_ID && msg.from?.id !== ALLOWED_USER_ID) return [];\n\nconst text = (msg.text || msg.caption || '').trim();\nconst isDeal = /^(deal:|#deal\\b)/i.test(text);\nconst spent = text.match(/^(?:\\/spent\\s+)?(-?\\d+(?:[.,]\\d+)?)\\s*(.*)$/i);\n\nlet amount = 0;\nlet notes = text;\nlet category = isDeal ? 'deal' : 'uncategorized';\n\nif (spent && !isDeal) {\n  amount = Number(spent[1].replace(',', '.'));\n  notes = (spent[2] || '').trim();\n  const parts = notes.split(/\\s+/);\n  if (parts[0]) category = parts[0].slice(0, 32);\n}\n\nif (!text && msg.photo) {\n  return [{\n    json: {\n      skip: false,\n      needsAmount: true,\n      chatId: msg.chat.id,\n      date: new Date().toISOString().slice(0, 10),\n      source: 'telegram',\n      merchant: '',\n      amount_rub: 0,\n      category: 'receipt',\n      notes: 'photo, amount pending',\n      receipt_url: String(msg.photo.at(-1)?.file_id || ''),\n      status: 'pending',\n      reply: 'amount and category? example: 1500 продукты'\n    }\n  }];\n}\n\nif (!text) return [];\n\nreturn [{\n  json: {\n    skip: false,\n    needsAmount: false,\n    chatId: msg.chat.id,\n    date: new Date().toISOString().slice(0, 10),\n    source: isDeal ? 'deal' : 'telegram',\n    merchant: '',\n    amount_rub: amount,\n    category,\n    notes,\n    receipt_url: '',\n    status: 'logged',\n    reply: isDeal ? `deal logged: ${notes}` : `logged: ${amount} ${notes}`\n  }\n}];"
+      },
+      "id": "parse-message",
+      "name": "Parse message",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [260, 0]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{ $json.skip }}",
+              "value2": false
+            }
+          ]
+        }
+      },
+      "id": "if-valid",
+      "name": "Has row",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [500, 0]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "sheetId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YOUR_SHEET_ID"
+        },
+        "range": "ledger!A:H",
+        "options": {},
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "date": "={{ $json.date }}",
+            "source": "={{ $json.source }}",
+            "merchant": "={{ $json.merchant }}",
+            "amount_rub": "={{ $json.amount_rub }}",
+            "category": "={{ $json.category }}",
+            "notes": "={{ $json.notes }}",
+            "receipt_url": "={{ $json.receipt_url }}",
+            "status": "={{ $json.status }}"
+          }
+        }
+      },
+      "id": "append-sheet",
+      "name": "Append ledger",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [740, 0]
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Parse message').item.json.chatId }}",
+        "text": "={{ $('Parse message').item.json.reply }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "id": "telegram-reply",
+      "name": "Confirm",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [980, 0]
+    }
+  ],
+  "connections": {
+    "Telegram Trigger": {
+      "main": [[{ "node": "Parse message", "type": "main", "index": 0 }]]
+    },
+    "Parse message": {
+      "main": [[{ "node": "Has row", "type": "main", "index": 0 }]]
+    },
+    "Has row": {
+      "main": [[{ "node": "Append ledger", "type": "main", "index": 0 }]]
+    },
+    "Append ledger": {
+      "main": [[{ "node": "Confirm", "type": "main", "index": 0 }]]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "tags": [
+    {
+      "name": "ledger"
+    }
+  ]
+}
