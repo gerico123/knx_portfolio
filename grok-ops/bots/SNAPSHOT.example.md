@@ -1,0 +1,26 @@
+# Snapshot template (private)
+
+Copy to Grok Bot description. Do not commit a filled copy.
+
+```text
+FF_USD_MONTH=
+FF_RUB_MONTH=
+FF_YEARS=
+CITY=
+FAMILY_SIZE=
+JOB_TITLE=
+SALARY_RUB=
+SKILLS=
+CASH_RUB=
+GOLD_RUB=
+HOME_NOW=
+HOME_INCOMING=
+DEBT_LINES=
+FIXED_RUB=
+EXTRA_LOAN_RUB=
+ACTUAL_SAVINGS_RUB=
+EF_RUB=
+EXIT_RUB=
+SAFETY_RUB=
+REVIEW_RUB=5000
+```
